@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/bcicen/ctop/cwidgets"
+	"github.com/bcicen/ctop/theme"
 	ui "github.com/gizak/termui"
 )
 
@@ -26,13 +27,13 @@ func NewIO() *IO {
 	read.Title = "READ"
 	read.Height = 1
 	read.Data = io.readHist.Data
-	read.LineColor = ui.ColorGreen
+	read.LineColor = theme.Attr("io.read")
 
 	write := ui.NewSparkline()
 	write.Title = "WRITE"
 	write.Height = 1
 	write.Data = io.writeHist.Data
-	write.LineColor = ui.ColorYellow
+	write.LineColor = theme.Attr("io.write")
 
 	io.Lines = []ui.Sparkline{read, write}
 	return io

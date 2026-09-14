@@ -2,6 +2,7 @@ package compact
 
 import (
 	"github.com/bcicen/ctop/models"
+	"github.com/bcicen/ctop/theme"
 
 	ui "github.com/gizak/termui"
 )
@@ -45,7 +46,7 @@ func (s *Status) Header() string            { return "" }
 func (s *Status) FixedWidth() int           { return 3 }
 
 func (s *Status) setState(val string) {
-	color := ui.ColorDefault
+	color := theme.Attr("text")
 	var mark string
 
 	switch val {
@@ -66,11 +67,11 @@ func (s *Status) setState(val string) {
 		log.Warningf("unknown status string: \"%v\"", val)
 	}
 
-	s.status = ui.TextCells(mark, color, ui.ColorDefault)
+	s.status = ui.TextCells(mark, color, theme.Attr("bg"))
 }
 
 func (s *Status) setHealth(val string) {
-	color := ui.ColorDefault
+	color := theme.Attr("text")
 	var mark string
 
 	switch val {
@@ -90,5 +91,5 @@ func (s *Status) setHealth(val string) {
 		log.Warningf("unknown health state string: \"%v\"", val)
 	}
 
-	s.health = ui.TextCells(mark, color, ui.ColorDefault)
+	s.health = ui.TextCells(mark, color, theme.Attr("bg"))
 }

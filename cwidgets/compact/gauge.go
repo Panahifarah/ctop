@@ -5,6 +5,7 @@ import (
 
 	"github.com/bcicen/ctop/cwidgets"
 	"github.com/bcicen/ctop/models"
+	"github.com/bcicen/ctop/theme"
 
 	ui "github.com/gizak/termui"
 )
@@ -75,7 +76,7 @@ func (w *GaugeCol) Buffer() ui.Buffer {
 	// percentage value and low-contrast color for structure
 	if w.Percent < 5 {
 		w.Percent = 5
-		w.BarColor = ui.ColorBlack
+		w.BarColor = theme.Attr("crust")
 	}
 
 	return w.Gauge.Buffer()

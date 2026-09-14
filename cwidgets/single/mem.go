@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/bcicen/ctop/cwidgets"
+	"github.com/bcicen/ctop/theme"
 	ui "github.com/gizak/termui"
 )
 
@@ -67,8 +68,8 @@ func newMemChart() *ui.MBarChart {
 	mbar.BarGap = 1
 	mbar.BarWidth = 6
 
-	mbar.BarColor[1] = ui.ColorBlack
-	mbar.NumColor[1] = ui.ColorBlack
+	mbar.BarColor[1] = theme.Attr("crust")
+	mbar.NumColor[1] = theme.Attr("crust")
 
 	mbar.NumFmt = cwidgets.ByteFormatShort
 	//mbar.ShowScale = true
